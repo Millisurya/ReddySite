@@ -1,0 +1,327 @@
+/* Shared styles for every page.
+   The colours come from the portrait: a dark room, the pale lit wall, and the burgundy scrubs. */
+
+:root{
+  color-scheme:dark;
+  --room:#0b0c10;        /* page background */
+  --room-2:#14161c;      /* raised panels */
+  --ice:#dde5e7;         /* the lit wall: buttons and light bands */
+  --ice-bright:#f3f7f8;  /* headings on dark */
+  --text:#bcc6cc;        /* body text on dark */
+  --ink:#14161c;         /* headings on light bands */
+  --ink-soft:#434c55;    /* body text on light bands */
+  --scrubs:#43141c;      /* burgundy bands */
+  --rose:#ec7f8b;        /* small highlights on dark */
+  --line:rgba(221,229,231,.18);
+  --display:'Hubot Sans','Segoe UI',system-ui,sans-serif;
+  --body:'Mona Sans','Segoe UI',system-ui,sans-serif;
+  --gutter:clamp(20px,5vw,72px);
+  --wide:1240px;
+  --edge:max(var(--gutter),calc((100% - var(--wide)) / 2)); /* lines full-width sections up with .wrap */
+  --top:72px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:var(--top); -webkit-text-size-adjust:100%}
+body{margin:0; background:var(--room); color:var(--text); font:400 17px/1.65 var(--body); overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0; padding:0}
+ul,ol{list-style:none}
+img,svg,canvas{display:block; max-width:100%}
+a{color:inherit; text-underline-offset:.2em; text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rose); outline-offset:3px; border-radius:4px}
+
+h1,h2,h3{font-family:var(--display); font-stretch:118%; font-weight:600; color:var(--ice-bright);
+  line-height:1.08; letter-spacing:-.015em; text-wrap:balance}
+h1{font-size:clamp(32px,4.9vw,62px)}
+h2{font-size:clamp(28px,3.5vw,44px)}
+h3{font-size:clamp(20px,1.9vw,24px); line-height:1.2}
+
+.nowrap{white-space:nowrap}
+.wrap{max-width:var(--wide); margin-inline:auto}
+.band{position:relative; padding:clamp(56px,8vw,108px) var(--gutter)}
+.band h2 + *,.band h2 + p + *{margin-top:clamp(24px,3vw,40px)}
+.band h2 + p{margin-top:16px}
+p,li{text-wrap:pretty}
+.lead{max-width:60ch; font-size:clamp(18px,1.7vw,21px); line-height:1.55; color:var(--ice)}
+
+/* A light band is a lit panel, so it glows a little onto the dark bands around it */
+.lit{z-index:1; background:radial-gradient(110% 130% at 50% 0,#edf3f4,var(--ice) 62%); color:var(--ink-soft);
+  box-shadow:0 0 90px rgba(221,229,231,.16)}
+.lit h2,.lit h3,.lit strong{color:var(--ink)}
+.lit :focus-visible{outline-color:var(--scrubs)}
+.scrubs{background:var(--scrubs); color:#e6d9db}
+
+/* Buttons */
+.actions{display:flex; flex-wrap:wrap; gap:12px}
+.button{display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:12px 22px; border:0; border-radius:6px;
+  background:var(--ice); color:var(--ink); font:600 16px/1.2 var(--display); text-align:center; text-decoration:none; cursor:pointer;
+  transition:background .2s,color .2s,box-shadow .25s}
+.button.line{background:none; color:var(--ice-bright); box-shadow:inset 0 0 0 1px rgba(221,229,231,.6)}
+.lit .button{background:var(--ink); color:var(--ice-bright)}
+.lit .button.line{background:none; color:var(--ink); box-shadow:inset 0 0 0 1px var(--ink)}
+@media (hover:hover){ /* not on touch screens, where a tapped button would stay lit */
+  .button:hover,.button.line:hover{background:#fff; color:var(--ink); box-shadow:0 0 34px rgba(221,229,231,.42)}
+  .lit .button:hover,.lit .button.line:hover{background:var(--scrubs); color:#fff; box-shadow:none}
+}
+
+.skip{position:absolute; left:var(--gutter); top:-80px; z-index:30; padding:12px 18px; background:var(--ice); color:var(--ink); border-radius:6px}
+.skip:focus{top:12px}
+
+/* Header and tabs */
+.top{position:sticky; top:0; z-index:20; display:flex; flex-wrap:wrap; align-items:center; gap:0 24px; min-height:var(--top); padding:0 var(--edge);
+  background:rgba(11,12,16,.9); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); border-bottom:1px solid var(--line)}
+.brand{display:flex; align-items:center; gap:12px; margin-right:auto; padding:12px 0; font:600 20px/1 var(--display); font-stretch:118%;
+  color:var(--ice-bright); text-decoration:none; white-space:nowrap}
+.brand svg{width:20px; height:24px; color:var(--rose)}
+.tabs ul{display:flex; align-items:center; gap:clamp(14px,3vw - 22px,26px)}
+.tabs a:not(.button){position:relative; display:block; padding:12px 0; font:500 15px/1.2 var(--display); color:var(--text); text-decoration:none; white-space:nowrap}
+.tabs a:not(.button)::after{content:''; position:absolute; inset:auto 0 4px; height:2px; background:var(--rose);
+  transform:scaleX(0); transform-origin:left; transition:transform .25s}
+.tabs a:not(.button):hover,.tabs a[aria-current]{color:var(--ice-bright)}
+.tabs a:not(.button):hover::after,.tabs a[aria-current]::after{transform:scaleX(1)}
+.tabs .button{min-height:42px; padding:10px 16px; font-size:15px; white-space:nowrap}
+.menu-button{display:none; min-height:44px; padding:10px 16px}
+
+@media (max-width:1240px){ /* the eight tabs need more room than this, so they move into the menu */
+  .js .menu-button{display:inline-flex}
+  .js .tabs{display:none; position:absolute; inset:100% 0 auto; max-height:calc(100vh - var(--top)); max-height:calc(100dvh - var(--top)); overflow:auto;
+    padding:8px var(--gutter) 28px; background:var(--room-2); border-bottom:1px solid var(--line); box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .js .top.open .tabs{display:block}
+  .js .tabs ul{flex-direction:column; align-items:stretch; gap:0}
+  .js .tabs a:not(.button){padding:16px 0; font-size:18px; border-bottom:1px solid var(--line)}
+  .js .tabs a:not(.button)::after{inset:auto auto -1px 0; width:48px}
+  .js .tabs .button{width:100%; min-height:50px; margin-top:20px; font-size:17px}
+}
+
+/* Home: first screen */
+.phone{display:none}
+.hero{display:grid; grid-template-columns:minmax(0,1fr) clamp(320px,42vw,760px); padding-left:var(--edge); min-height:clamp(560px,min(100svh - var(--top),72vw),860px)}
+.hero-copy{display:flex; flex-direction:column; justify-content:center; padding:48px clamp(24px,4vw,64px) 48px 0;
+  background:radial-gradient(60% 85% at 100% 42%,rgba(221,229,231,.17),transparent 72%)}
+.tagline{font:600 clamp(34px,4.5vw,68px)/1.04 var(--display); font-stretch:118%; letter-spacing:-.025em; color:var(--ice-bright); text-wrap:balance}
+.name{margin-top:clamp(24px,3vw,40px); font-size:clamp(21px,2vw,28px); letter-spacing:-.005em}
+.role{margin-top:8px; font-size:18px; color:var(--ice)}
+.hero .actions{margin-top:clamp(28px,3vw,40px)}
+.portrait{position:relative; overflow:hidden; background:linear-gradient(var(--ice) 60%,var(--scrubs))}
+.portrait img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 0} /* 50% 0 keeps the top of the head in view */
+.portrait::after{content:''; position:absolute; inset:auto 0 0; height:30%;
+  background:linear-gradient(rgba(67,20,28,0),rgba(67,20,28,.12) 25%,rgba(67,20,28,.5) 58%,rgba(67,20,28,.88) 84%,var(--scrubs))}
+
+.meet{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:32px clamp(32px,6vw,96px)}
+.meet h2{font-size:clamp(36px,5.6vw,76px); line-height:1}
+.meet .who{margin-top:24px; font-size:18px; line-height:1.5}
+.meet .who strong{display:block; font:600 clamp(19px,1.6vw,22px)/1.3 var(--display); color:var(--ice-bright)}
+.story{display:grid; gap:1.1em; max-width:62ch; font-size:18px}
+.story .first{font-size:clamp(20px,1.9vw,24px); line-height:1.45; color:var(--ice-bright)}
+.story .last{color:var(--ice-bright)}
+
+.explore{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,64px)}
+.explore a{text-decoration:none}
+.feature{display:flex; flex-direction:column; padding:0 clamp(22px,2.6vw,36px) clamp(26px,3vw,38px); border-radius:10px; overflow:hidden;
+  background:radial-gradient(70% 55% at 50% 38%,#232833,var(--room-2)); transition:background-color .3s,box-shadow .3s}
+.feature canvas{width:100%; height:clamp(320px,34vw,440px)}
+.feature h3{font-size:clamp(26px,2.8vw,36px)}
+.feature p{margin-top:10px; max-width:44ch}
+.feature .go{margin-top:20px; font:600 16px/1.2 var(--display); color:var(--ice-bright)}
+.feature:hover{box-shadow:0 0 0 1px rgba(221,229,231,.5),0 0 60px rgba(221,229,231,.14)}
+.ways{display:flex; flex-direction:column; justify-content:space-between; border-top:1px solid var(--line)}
+.ways li{flex:1; border-bottom:1px solid var(--line)}
+.ways a{display:grid; grid-template-columns:1fr auto; align-content:center; gap:6px 20px; height:100%; padding:22px 18px; transition:background .25s,color .25s}
+.ways p{grid-column:1; font-size:16px; line-height:1.5}
+.ways a::after,.go::after{content:''; width:9px; height:9px; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg)}
+.ways a::after{grid-area:1/2/span 2; align-self:center}
+.go::after{display:inline-block; margin-left:10px; vertical-align:1px}
+.ways a:hover,.ways a:focus-visible{background:var(--ice); color:var(--ink-soft)} /* the row lights up */
+.ways a:hover h3,.ways a:focus-visible h3{color:var(--ink)}
+
+/* Top of every other page */
+.page-head{position:relative; overflow:hidden; padding:clamp(44px,6vw,84px) var(--gutter)}
+.page-head .wrap{position:relative; z-index:1}
+.page-head .lead{margin-top:22px}
+.page-head .lead + p{margin-top:16px; max-width:62ch}
+.page-head .actions{margin-top:30px}
+.page-head.plain{background:radial-gradient(55% 130% at 100% 60%,rgba(221,229,231,.2),transparent 74%)}
+.with-model{background:radial-gradient(44% 62% at 74% 50%,rgba(150,176,190,.15),transparent 76%)}
+.with-model .wrap{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:24px clamp(24px,4vw,56px)}
+
+/* 3D wireframes (drawn by wireframes.js) */
+canvas{--wire:#cfe0e5; --wire-hot:#ff7d8c}
+.stage canvas,.feature canvas{ /* the jawbone fades out at the edges */
+  -webkit-mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 12% 88%,transparent); -webkit-mask-composite:source-in;
+  mask:linear-gradient(#000 84%,transparent),linear-gradient(90deg,transparent,#000 12% 88%,transparent); mask-composite:intersect}
+.stage{position:relative}
+.stage canvas{width:100%; height:clamp(380px,43vw,600px)}
+.stage figcaption{margin-top:4px; font-size:15px; text-align:center}
+.parts li{position:absolute; left:63%; right:0; transform:translateY(-50%); font-size:15px; line-height:1.35}
+.parts li::before{content:''; position:absolute; right:calc(100% + 10px); top:50%; width:clamp(16px,3.4vw,44px); height:1px; background:var(--ice); opacity:.6}
+.parts strong{display:block; font:600 19px/1.2 var(--display); color:var(--ice-bright)}
+.parts .hot strong{color:var(--rose)}
+
+/* Implant options: three drawings on the lit panel */
+.options{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(28px,3.4vw,52px)}
+.options svg{width:100%; height:auto; margin-bottom:22px}
+.options .for{font:600 15px/1.3 var(--display); color:var(--scrubs)}
+.options h3{margin-top:6px}
+.options h3 + p{margin-top:10px}
+.columns{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px clamp(28px,3.4vw,52px)}
+.columns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.columns li{padding-top:22px; border-top:1px solid var(--line)}
+.columns h3 + p{margin-top:10px}
+.gallery{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px}
+.shot{aspect-ratio:4/3; border-radius:10px; overflow:hidden; background:linear-gradient(180deg,#1b1e26,var(--room-2))}
+.shot img{width:100%; height:100%; object-fit:cover}
+/* Picture icon for tiles with no photo yet; it disappears once an <img> is added */
+.shot:empty{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bcc6cc' stroke-opacity='.4' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='4' width='18' height='16' rx='2'/%3E%3Ccircle cx='8.5' cy='9.5' r='1.5'/%3E%3Cpath d='M4 18l5-5 3 3 4-4 5 5'/%3E%3C/svg%3E") center/44px no-repeat,linear-gradient(180deg,#1b1e26,var(--room-2))}
+
+/* Rows with a heading on the left and text on the right */
+.rows li{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:10px clamp(24px,5vw,72px); padding:clamp(24px,2.8vw,34px) 0; border-top:1px solid rgba(20,22,28,.2)}
+.rows li:last-child{padding-bottom:0}
+.rows h3{font-size:clamp(21px,2.3vw,30px)}
+
+/* Heading on the left, paragraphs on the right */
+.split{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:24px clamp(32px,6vw,96px)}
+.split > div{margin-top:0}
+.split p + p{margin-top:1.1em}
+
+/* Conditions: urgent advice, then one row per category that opens to show its list */
+.urgent{padding-block:clamp(40px,5vw,68px)}
+.urgent strong{color:#fff}
+.topics{border-bottom:1px solid rgba(20,22,28,.2)}
+.topics details{border-top:1px solid rgba(20,22,28,.2)}
+.topics summary{display:flex; align-items:center; justify-content:space-between; gap:20px; padding:clamp(14px,1.6vw,22px) 0; cursor:pointer; list-style:none}
+.topics summary::-webkit-details-marker{display:none}
+.topics h3{font-size:clamp(20px,2.3vw,30px); transition:color .25s}
+.topics summary::after{content:''; flex:none; width:44px; height:44px; border-radius:50%; color:var(--ink); box-shadow:inset 0 0 0 1px currentColor;
+  background:linear-gradient(currentColor,currentColor) 50%/16px 2px no-repeat,linear-gradient(currentColor,currentColor) 50%/2px 16px no-repeat; transition:all .25s} /* a plus, which becomes a minus */
+.topics [open] h3{color:var(--scrubs)}
+.topics [open] summary::after{color:#fff; background-color:var(--scrubs); background-size:16px 2px,2px 0; box-shadow:none}
+.topics ul{padding-bottom:clamp(14px,2vw,26px)}
+.topics li{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); align-items:center; gap:0 clamp(24px,5vw,72px); padding:6px 0; border-top:1px solid rgba(20,22,28,.12)}
+.condition{font-weight:600; line-height:1.4; color:var(--ink)}
+.sources{display:flex; flex-wrap:wrap; gap:0 26px}
+.sources a{display:inline-block; padding:11px 0; line-height:22px; color:var(--scrubs); text-decoration-color:rgba(67,20,28,.4)}
+.sources a::after,.urgent a[target]::after{content:'\A0\2197\FE0E'; font-size:.85em} /* the arrow stays on the same line as the last word */
+
+/* Qualifications */
+.years{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:28px}
+.years li{position:relative; padding-top:26px}
+.years li::before{content:''; position:absolute; inset:0 -28px auto 0; height:2px; background:var(--scrubs)}
+.years li:last-child::before{right:0}
+.years li::after{content:''; position:absolute; left:0; top:-5px; width:12px; height:12px; border-radius:50%; background:var(--scrubs)}
+.year{display:block; font:650 clamp(38px,4.6vw,60px)/1 var(--body); font-stretch:118%; letter-spacing:-.03em; color:var(--scrubs)} /* body font: the display font puts a bar through its zeros */
+.years h3{margin-top:14px}
+.years h3 + p{margin-top:8px}
+.also{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px 28px; padding-top:clamp(36px,4vw,52px)}
+.also li{padding-left:18px; border-left:2px solid var(--scrubs)}
+.contributions{display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); gap:32px clamp(32px,6vw,96px)}
+.contributions .lead{margin-top:22px}
+.contributions ul{margin-top:0}
+.contributions li{padding:15px 0; border-top:1px solid rgba(230,217,219,.24)}
+.contributions li:first-child{padding-top:0; border:0}
+.members > div{display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:4px clamp(24px,5vw,72px); padding:18px 0; border-top:1px solid var(--line)}
+.members dt{color:var(--ice-bright)}
+
+/* Publications */
+.papers li{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,10fr); gap:6px clamp(20px,3vw,40px); padding:clamp(24px,2.8vw,34px) 0; border-top:1px solid rgba(20,22,28,.2)}
+.papers li:first-child{padding-top:0; border:0}
+.papers li:last-child{padding-bottom:0}
+.papers .year{font-size:clamp(30px,3.4vw,46px)}
+.papers h3 a{text-decoration-color:rgba(67,20,28,.5)}
+.papers h3 a:hover{color:var(--scrubs)}
+.papers h3 + p{margin-top:8px}
+
+/* Charity */
+.mountains{padding-bottom:0}
+.mountains canvas{--wire:#f3dde0; width:100vw; max-width:none; margin:clamp(20px,3vw,40px) calc(var(--gutter) * -1) 0; height:clamp(200px,30vw,400px)}
+
+/* Contact: on wide screens the names, addresses, numbers and buttons line up across the three practices */
+.practices{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:clamp(28px,3.4vw,52px)}
+.practices li{display:grid; grid-row:span 5; grid-template-rows:subgrid; place-items:start; padding-top:22px; border-top:1px solid rgba(20,22,28,.2)}
+.practices .actions{flex-direction:column}
+.practices h3{font-size:clamp(24px,2.6vw,34px)}
+.practices .practice{margin-top:8px; font-weight:600; color:var(--ink)}
+.practices .call{margin:8px 0 16px; padding:6px 0; font:650 clamp(22px,2.2vw,28px)/1.2 var(--body); font-stretch:112%; color:var(--scrubs); text-decoration-color:rgba(67,20,28,.4)}
+
+/* Booking band and footer */
+.book .wrap{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:24px 48px}
+.book p{margin-top:12px; max-width:52ch}
+.foot{padding:clamp(40px,5vw,64px) var(--gutter); border-top:1px solid var(--line); font-size:15px}
+.foot .wrap{display:grid; gap:26px}
+.foot strong{display:block; font:600 18px/1.3 var(--display); color:var(--ice-bright)}
+.foot ul{display:flex; flex-wrap:wrap; gap:6px 24px}
+.foot ul a{display:inline-block; padding:6px 0; text-decoration:none}
+.foot ul a:hover{text-decoration:underline}
+
+/* Tablets */
+@media (max-width:960px){
+  .role{font-stretch:88%}
+  .explore,.meet,.contributions,.split{grid-template-columns:minmax(0,1fr)}
+  .with-model{background:radial-gradient(90% 40% at 42% 76%,rgba(150,176,190,.15),transparent 76%)}
+  .with-model .wrap{grid-template-columns:minmax(0,1fr)}
+  .options,.columns,.columns.two,.also{grid-template-columns:minmax(0,1fr)}
+  .options li{display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:0 32px; align-items:center}
+  .options svg{margin:0}
+  .years{grid-template-columns:repeat(2,minmax(0,1fr)); gap:44px 28px}
+  .years li:nth-child(even)::before{right:0}
+  .practices{grid-template-columns:minmax(0,1fr)}
+  .practices li{grid-row:auto; grid-template-rows:none; grid-template-columns:minmax(0,1fr) minmax(0,2fr); column-gap:32px; align-items:baseline; padding:28px 0}
+  .practices li > :not(h3){grid-column:2}
+  .practices h3{grid-row:span 4}
+  .practices li:last-child{padding-bottom:0}
+  .practices .actions{flex-direction:row}
+}
+
+/* Phones */
+@media (max-width:760px){
+  :root{--top:64px}
+  .desk{display:none}
+  .phone{display:block}
+  .hero{display:block; min-height:0; padding:0}
+  .hero-copy{padding:28px var(--gutter) 30px; background:none}
+  .name{margin-top:0; font-size:clamp(24px,7.2vw,38px)}
+  .name span{display:block}
+  .credentials{margin-top:18px; font-size:clamp(14px,3.95vw,20px); font-stretch:88%; line-height:1.45; color:var(--ice)} /* sized so each line fits across a phone */
+  .credentials li{padding:9px 0; border-top:1px solid var(--line); text-wrap:balance}
+  .fit{font-size:clamp(16px,4.6vw,18px); font-stretch:88%}
+  .hero .actions{margin-top:20px}
+  .actions .button{flex:1 1 auto}
+  .portrait{aspect-ratio:4/5}
+  .portrait::after{height:46%}
+  .portrait figcaption{position:absolute; inset:auto var(--gutter) 4px; z-index:1; font:600 clamp(28px,8vw,44px)/1.06 var(--display); font-stretch:118%;
+    letter-spacing:-.02em; color:#fff}
+  .stage canvas{height:clamp(340px,96vw,460px)}
+  .parts li{font-size:14px; font-stretch:88%}
+  .parts strong{font-size:17px}
+  .options li,.rows li,.members > div,.papers li,.gallery,.topics li{grid-template-columns:minmax(0,1fr)}
+  .topics li{padding:14px 0 4px}
+  .options svg{margin-bottom:18px}
+  .shot:empty ~ .shot:empty{display:none} /* one 'coming soon' tile is enough on a phone */
+  .years{grid-template-columns:minmax(0,1fr); gap:0}
+  .years li{padding:0 0 30px 30px}
+  .years li:last-child{padding-bottom:0}
+  .years li::before,.years li:nth-child(even)::before{inset:18px auto -18px 5px; width:2px; height:auto}
+  .years li:last-child::before{display:none}
+  .years li::after{top:12px}
+  .practices li{display:flex; flex-direction:column; align-items:flex-start}
+  .practices li:first-child{padding-top:0; border-top:0}
+  .practices .actions{width:100%}
+  .book .button{width:100%}
+}
+
+/* Movement: the portrait lights up from top to bottom. The fade between pages is switched on in each page's <head>. */
+@media (prefers-reduced-motion:no-preference){
+  .top{view-transition-name:top}
+  .portrait{animation:lit 1.1s cubic-bezier(.3,.6,.2,1) .1s both}
+  .portrait::before{content:''; position:absolute; left:0; right:0; z-index:2; height:3px; background:#fff; box-shadow:0 0 26px 8px rgba(255,255,255,.75);
+    animation:scan 1.1s cubic-bezier(.3,.6,.2,1) .1s both}
+  .topics{interpolate-size:allow-keywords} /* lets a category slide open; older browsers just open it */
+  .topics details::details-content{height:0; opacity:0; overflow-y:clip; transition:height .35s,opacity .35s,content-visibility .35s allow-discrete}
+  .topics [open]::details-content{height:auto; opacity:1}
+}
+@keyframes lit{from{clip-path:inset(0 0 100% 0)} to{clip-path:inset(0)}}
+@keyframes scan{0%{top:0; opacity:1} 85%{opacity:1} 100%{top:100%; opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none !important}
+}
