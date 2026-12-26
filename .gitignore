@@ -1,0 +1,6 @@
+# Libraries installed by `npm install`
+node_modules/
+
+# Old page drafts, kept on this computer only
+/Test.html
+/Test.txt
